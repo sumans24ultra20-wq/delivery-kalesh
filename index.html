@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFC400">
+  <meta name="description" content="Delivery Kalesh: Gully Rush — a Hinglish scooter delivery racing game. Parcel uthao, chai piyo, rivals ko dhakka do aur full kalesh machao.">
+  <title>Delivery Kalesh — Gully Rush</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFC400'/%3E%3Cpath d='M10 42h44v8H10z' fill='%2317120D'/%3E%3Cpath d='M16 20h24l8 14H12z' fill='%23E83A1C' stroke='%2317120D' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='44' r='7' fill='%2317120D'/%3E%3Ccircle cx='44' cy='44' r='7' fill='%2317120D'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/bangers-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/setup.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/results.css">
+</head>
+<body data-screen="home">
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></symbol>
+      <symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 17.5L21 6V3h-3L6.5 14.5M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2M8 3v2M11 2v3M14 3v2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9l5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 3M16 6h3a3 3 0 0 1-3 3M12 12v5M8 21h8M9 17h6v4H9z"/></symbol>
+      <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M4.2 7.5l5.2 3M19.8 7.5l-5.2 3M4.2 16.5l5.2-3M19.8 16.5l-5.2-3M12 15v6"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Seedha content pe jao</a>
+
+  <!-- ============================== HOME ============================== -->
+  <section id="screen-home" class="screen screen-home is-active" aria-labelledby="home-title">
+    <div class="paper-scrap scrap-a" aria-hidden="true"></div>
+    <div class="paper-scrap scrap-b" aria-hidden="true"></div>
+
+    <header class="site-head">
+      <a class="brand" href="#screen-home" aria-label="Delivery Kalesh home" data-home-link>
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-wheel"></use></svg></span>
+        <span class="brand-text"><strong>DELIVERY KALESH</strong><small>GULLY RUSH • EST. 2026</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="nav-link" href="#howto">Kaise khelein</a>
+        <button class="chip-btn js-sound-toggle" type="button" aria-pressed="true">
+          <svg class="icon sound-on-icon"><use href="#i-sound"></use></svg>
+          <svg class="icon sound-off-icon"><use href="#i-muted"></use></svg>
+          <span class="sound-label">Sound on</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content" class="home-main">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> NAMMA BLR × DILLI × FULL MASTI</p>
+          <h1 id="home-title" class="hero-title">PARCEL UTHAO.<br><span class="hl-red">KALESH</span> MACHAO.</h1>
+          <p class="hero-sub">Chai do, nitro lo, parcel uthao aur chaar pagal riders ko peeche chhod do. Delivery late nahi — sirf <strong>kalesh guaranteed</strong>.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-xl" href="#screen-setup" data-go-setup>
+              <svg class="icon"><use href="#i-play"></use></svg>
+              <span>Race shuru karo</span>
+              <svg class="icon btn-end"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn-ghost btn-xl" href="#howto">Kaise khelein?</a>
+          </div>
+          <ul class="hero-facts" aria-label="Game highlights">
+            <li><strong>04</strong><span>Riders</span></li>
+            <li><strong>02</strong><span>Sheher</span></li>
+            <li><strong>01</strong><span>Parcel</span></li>
+            <li><strong>00</strong><span>Traffic sense</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <figure class="poster-card">
+            <span class="tape tape-tl" aria-hidden="true"></span>
+            <span class="tape tape-br" aria-hidden="true"></span>
+            <div class="poster-frame">
+              <canvas id="attract-canvas" width="720" height="900" aria-label="Live demo game play — Delivery Kalesh"></canvas>
+              <span class="live-pill"><i aria-hidden="true"></i> LIVE DEMO</span>
+              <span class="poster-caption" id="attract-caption">BENGALURU • SILK BOARD SHUFFLE</span>
+            </div>
+            <span class="roundel" aria-hidden="true">CHAI = NITRO · FULL SPEED ·</span>
+          </figure>
+          <p class="poster-note">Asli game ka live demo. Koi video nahi, sab kuch browser mein hi.</p>
+        </div>
+      </div>
+
+      <section id="howto" class="howto" aria-labelledby="howto-title">
+        <div class="section-head">
+          <p class="kicker">KHATOLA RULES</p>
+          <h2 id="howto-title" class="section-title">CHAR STEP MEIN <span class="hl-teal">KALESHH</span></h2>
+        </div>
+        <ol class="howto-grid">
+          <li class="howto-card">
+            <span class="howto-num" aria-hidden="true">01</span>
+            <h3>PARCEL UTHAO</h3>
+            <p>Road pe pada parcel sabse pehle pakdo. Jiske paas parcel, usi pe sabki nazar.</p>
+          </li>
+          <li class="howto-card">
+            <span class="howto-num" aria-hidden="true">02</span>
+            <h3>DHYAN SE BHAAGO</h3>
+            <p>Auto, gaadi, bus, truck aur gau mata se bachke nikalna hai. Ped pe chadhe toh speed giri.</p>
+          </li>
+          <li class="howto-card">
+            <span class="howto-num" aria-hidden="true">03</span>
+            <h3>PUNCH AUR CHAI</h3>
+            <p>Paas aake rival ko dhakka do — parcel chhoot jayega. Cutting chai = nitro, Jugaad = shield.</p>
+          </li>
+          <li class="howto-card">
+            <span class="howto-num" aria-hidden="true">04</span>
+            <h3>PEHLE PAHUNCHO</h3>
+            <p>Delivery Race: parcel leke finish todo. Kalesh Deathmatch: 75 second tak parcel apne paas rakho.</p>
+          </li>
+        </ol>
+        <div class="controls-strip">
+          <div class="controls-group">
+            <h3>Keyboard</h3>
+            <p><kbd>A</kbd><kbd>D</kbd> ya <kbd>←</kbd><kbd>→</kbd> steer <span class="dot">·</span> <kbd>S</kbd>/<kbd>↓</kbd> brake <span class="dot">·</span> <kbd>Space</kbd>/<kbd>F</kbd> punch <span class="dot">·</span> <kbd>Shift</kbd>/<kbd>N</kbd> chai nitro <span class="dot">·</span> <kbd>Esc</kbd> pause</p>
+          </div>
+          <div class="controls-group">
+            <h3>Touch</h3>
+            <p>Screen pe bade buttons milenge — steer, brake, punch aur chai. Eik haath se sambhalo, doosre se pakoda khao.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>CHAI = NITRO</span><i>★</i><span>PARCEL = POWER</span><i>★</i><span>JUGAAD = SHIELD</span><i>★</i><span>HORN OK PLEASE</span><i>★</i><span>ZERO BRAKES, FULL KALESHH</span><i>★</i>
+        <span>CHAI = NITRO</span><i>★</i><span>PARCEL = POWER</span><i>★</i><span>JUGAAD = SHIELD</span><i>★</i><span>HORN OK PLEASE</span><i>★</i><span>ZERO BRAKES, FULL KALESHH</span><i>★</i>
+      </div>
+    </div>
+
+    <footer class="site-foot">
+      <p>Banaya gaya pura jugaad se. Koi asli parcel, cow ya ego ko nuksan nahi pahunchaya gaya.</p>
+      <p class="foot-tag">DELIVERY KALESH • GULLY RUSH</p>
+    </footer>
+  </section>
+
+  <!-- ============================== SETUP ============================== -->
+  <section id="screen-setup" class="screen screen-setup" aria-labelledby="setup-title">
+    <header class="sub-head">
+      <button class="chip-btn" type="button" data-go-home>
+        <svg class="icon"><use href="#i-back"></use></svg>
+        <span>Home</span>
+      </button>
+      <span class="sub-brand">DELIVERY KALESH <em>•</em> RACE SETUP</span>
+      <button class="chip-btn js-sound-toggle" type="button" aria-pressed="true">
+        <svg class="icon sound-on-icon"><use href="#i-sound"></use></svg>
+        <svg class="icon sound-off-icon"><use href="#i-muted"></use></svg>
+        <span class="sound-label">Sound on</span>
+      </button>
+    </header>
+
+    <main class="setup-main">
+      <div class="setup-intro">
+        <p class="kicker">AB BATAO — KITNA KALESHH?</p>
+        <h2 id="setup-title" class="section-title setup-title" tabindex="-1">APNA RACE <span class="hl-red">SET</span> KARO</h2>
+        <p class="setup-lead">Mode chuno, rider banao, sheher aur route pick karo. Baaki kalesh hum sambhal lenge.</p>
+      </div>
+
+      <form id="setup-form" class="setup-form" novalidate>
+        <fieldset class="setup-card">
+          <legend class="sr-only">Game mode</legend>
+          <div class="field-head">
+            <span class="field-num" aria-hidden="true">01</span>
+            <div><h3 class="field-title">MODE CHUNO</h3><p class="field-hint">Deliver karna hai ya sirf kalesh?</p></div>
+          </div>
+          <div class="mode-grid">
+            <label class="mode-option">
+              <input type="radio" name="mode" value="race" checked>
+              <span class="option-ui mode-ui">
+                <span class="mode-icon mode-icon-race"><svg class="icon"><use href="#i-flag"></use></svg></span>
+                <span class="mode-copy">
+                  <strong class="mode-name">DELIVERY RACE</strong>
+                  <span class="mode-sub">Parcel uthao, rivals ko dhakka do aur sabse pehle finish line todo.</span>
+                  <span class="mode-chips"><i>4 riders</i><i>1 parcel</i><i>Finish = jeet</i></span>
+                </span>
+                <span class="option-tick" aria-hidden="true">✓</span>
+              </span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="deathmatch">
+              <span class="option-ui mode-ui">
+                <span class="mode-icon mode-icon-kalesh"><svg class="icon"><use href="#i-swords"></use></svg></span>
+                <span class="mode-copy">
+                  <strong class="mode-name">KALESH DEATHMATCH</strong>
+                  <span class="mode-sub">75 second. No finish line. Parcel jiske paas, wahi badshah — bas zyada der tak.</span>
+                  <span class="mode-chips"><i>75 sec</i><i>Punch fest</i><i>Longest hold = jeet</i></span>
+                </span>
+                <span class="option-tick" aria-hidden="true">✓</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="setup-row">
+          <fieldset class="setup-card rider-card">
+            <legend class="sr-only">Rider name</legend>
+            <div class="field-head">
+              <span class="field-num" aria-hidden="true">02</span>
+              <div><h3 class="field-title">RIDER KA NAAM</h3><p class="field-hint">Scoreboard pe yahi chapega. Max 14 akshar.</p></div>
+            </div>
+            <label class="name-wrap" for="input-name">
+              <span class="name-tag">NAAM</span>
+              <input id="input-name" name="playerName" type="text" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. CHINTU" aria-describedby="name-hint">
+            </label>
+            <p class="field-foot" id="name-hint">Khaali chhod diya toh hum tumhe <strong>CHINTU</strong> bula lenge.</p>
+          </fieldset>
+
+          <fieldset class="setup-card">
+            <legend class="sr-only">Team brand</legend>
+            <div class="field-head">
+              <span class="field-num" aria-hidden="true">03</span>
+              <div><h3 class="field-title">TEAM CHOOSE KARO</h3><p class="field-hint">Scooter ka rang aur attitude.</p></div>
+            </div>
+            <div class="brand-grid">
+              <label class="brand-option" style="--brand:#FFC400;--brand-dark:#B57D00;--brand-soft:#FFF3C4">
+                <input type="radio" name="brand" value="haldi" checked>
+                <span class="option-ui brand-ui">
+                  <span class="swatch" aria-hidden="true"><b>H</b></span>
+                  <strong>HALDI EXPRESS</strong>
+                  <small>Tez, peela, besharam.</small>
+                </span>
+              </label>
+              <label class="brand-option" style="--brand:#E83A1C;--brand-dark:#9E220C;--brand-soft:#FFD9CF">
+                <input type="radio" name="brand" value="mirchi">
+                <span class="option-ui brand-ui">
+                  <span class="swatch" aria-hidden="true"><b>M</b></span>
+                  <strong>MIRCHI MAFIA</strong>
+                  <small>Garam swaad, garam temper.</small>
+                </span>
+              </label>
+              <label class="brand-option" style="--brand:#147D64;--brand-dark:#0A4B3C;--brand-soft:#CDEFE4">
+                <input type="radio" name="brand" value="karela">
+                <span class="option-ui brand-ui">
+                  <span class="swatch" aria-hidden="true"><b>K</b></span>
+                  <strong>KARELA COURIERS</strong>
+                  <small>Kadwa sach, meethi delivery.</small>
+                </span>
+              </label>
+              <label class="brand-option" style="--brand:#7A3FD1;--brand-dark:#49208C;--brand-soft:#E8DAFF">
+                <input type="radio" name="brand" value="jamun">
+                <span class="option-ui brand-ui">
+                  <span class="swatch" aria-hidden="true"><b>J</b></span>
+                  <strong>JAMUN JETS</strong>
+                  <small>Raat ka asli shikaari.</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="setup-card">
+          <legend class="sr-only">City and route</legend>
+          <div class="field-head">
+            <span class="field-num" aria-hidden="true">04</span>
+            <div><h3 class="field-title">SHEHER AUR ROUTE</h3><p class="field-hint" id="city-tagline">Namma Bengaluru — traffic, tech parks aur full speed.</p></div>
+          </div>
+          <div class="city-tabs" role="radiogroup" aria-label="City">
+            <label class="city-tab">
+              <input type="radio" name="city" value="bengaluru" checked>
+              <span class="city-ui"><strong>NAMMA BENGALURU</strong><small>Silk Board se startup land tak</small></span>
+            </label>
+            <label class="city-tab">
+              <input type="radio" name="city" value="delhi">
+              <span class="city-ui"><strong>DILLI-6</strong><small>India Gate se Chandni Chowk tak</small></span>
+            </label>
+          </div>
+          <div id="route-options" class="route-grid" role="radiogroup" aria-label="Route"></div>
+        </fieldset>
+
+        <div class="setup-row">
+          <fieldset class="setup-card">
+            <legend class="sr-only">Time of day</legend>
+            <div class="field-head">
+              <span class="field-num" aria-hidden="true">05</span>
+              <div><h3 class="field-title">DHOOP YA NEON?</h3><p class="field-hint">Din ki garmi ya raat ki chamak.</p></div>
+            </div>
+            <div class="vibe-grid">
+              <label class="vibe-option vibe-day">
+                <input type="radio" name="time" value="day" checked>
+                <span class="option-ui vibe-ui"><span class="vibe-swatch" aria-hidden="true"></span><span><strong>DIN</strong><small>Garam sadak, ubla hua traffic.</small></span></span>
+              </label>
+              <label class="vibe-option vibe-night">
+                <input type="radio" name="time" value="night">
+                <span class="option-ui vibe-ui"><span class="vibe-swatch" aria-hidden="true"></span><span><strong>RAAT</strong><small>Neon lights, tez racers.</small></span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="setup-card">
+            <legend class="sr-only">Difficulty</legend>
+            <div class="field-head">
+              <span class="field-num" aria-hidden="true">06</span>
+              <div><h3 class="field-title">KITNA KALESHH?</h3><p class="field-hint">Bots ki garmi ka level.</p></div>
+            </div>
+            <div class="diff-grid">
+              <label class="diff-option">
+                <input type="radio" name="difficulty" value="chill" checked>
+                <span class="option-ui diff-ui"><strong>CHILL</strong><small>Thoda time hai, chai peete hue khelo.</small></span>
+              </label>
+              <label class="diff-option">
+                <input type="radio" name="difficulty" value="full">
+                <span class="option-ui diff-ui"><strong>FULL KALESHH</strong><small>Bots bhi punch pe punch. No mercy.</small></span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="start-dock">
+          <p class="start-note"><kbd>Enter</kbd> se bhi race shuru ho jayegi. <span>Escape = pause.</span></p>
+          <button class="btn btn-primary btn-xl btn-start" id="btn-start-race" type="submit">
+            <span>RACE SHURU KARO</span>
+            <svg class="icon btn-end"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+      </form>
+    </main>
+  </section>
+
+  <!-- ============================== GAME ============================== -->
+  <section id="screen-game" class="screen screen-game" aria-label="Race">
+    <canvas id="game-canvas" aria-label="Delivery Kalesh gameplay"></canvas>
+
+    <div class="hud" id="hud">
+      <div class="hud-top">
+        <div class="hud-top-left">
+          <button class="icon-btn" id="btn-pause" type="button" aria-label="Pause game">
+            <svg class="icon"><use href="#i-pause"></use></svg>
+          </button>
+          <div class="hud-route">
+            <span class="pill pill-mode" id="hud-mode">DELIVERY RACE</span>
+            <span class="pill pill-route" id="hud-route">BLR • ROUTE</span>
+          </div>
+        </div>
+        <div class="timer-box" id="hud-timer-box">
+          <span class="timer-label" id="hud-timer-label">TIME</span>
+          <strong id="hud-timer">00:00</strong>
+        </div>
+        <div class="rank-box" id="hud-rank-box">
+          <span>RANK</span>
+          <strong id="hud-rank">1/4</strong>
+        </div>
+      </div>
+
+      <div class="hud-mid">
+        <div class="hud-card parcel-card" id="hud-parcel" data-tone="road">
+          <div class="hud-card-head"><span>PARCEL KA HAL</span><i class="parcel-dot" aria-hidden="true"></i></div>
+          <strong class="parcel-status" id="hud-parcel-status">ROAD PAR HAI</strong>
+          <p class="parcel-sub" id="hud-parcel-sub">Aage badho, parcel uthao!</p>
+          <div class="meter" id="hud-progress-track"><i id="hud-progress"></i></div>
+          <p class="meter-label" id="hud-progress-label">0% delivery</p>
+          <p class="hud-hold" id="hud-hold" hidden></p>
+        </div>
+
+        <div class="hud-card powers-card" aria-label="Powerups">
+          <div class="power-row" id="power-nitro" data-state="empty">
+            <span class="power-icon"><svg class="icon"><use href="#i-cup"></use></svg></span>
+            <div class="power-copy"><strong>CHAI NITRO</strong><small id="power-nitro-text">Chai dhoondo</small></div>
+            <span class="power-key" aria-hidden="true">SHIFT</span>
+            <div class="power-meter"><i id="hud-nitro-bar"></i></div>
+          </div>
+          <div class="power-row" id="power-shield" data-state="empty">
+            <span class="power-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+            <div class="power-copy"><strong>JUGAAD SHIELD</strong><small id="power-shield-text">Jugaad dhoondo</small></div>
+            <span class="power-key" aria-hidden="true">AUTO</span>
+            <div class="power-meter"><i id="hud-shield-bar"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="speedo" aria-label="Speed">
+          <div class="speedo-main"><strong id="hud-speed">000</strong><span>KM/H</span></div>
+          <div class="speedo-bar"><i id="hud-speed-bar"></i></div>
+        </div>
+        <p class="key-hints" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> steer <span>·</span> <kbd>↓</kbd> brake <span>·</span> <kbd>Space</kbd> punch <span>·</span> <kbd>Shift</kbd> chai <span>·</span> <kbd>Esc</kbd> pause</p>
+      </div>
+    </div>
+
+    <div class="popup-stack" id="popup-stack" aria-live="polite"></div>
+
+    <div class="countdown" id="countdown" aria-hidden="true">
+      <span class="count-num" id="count-num">3</span>
+    </div>
+
+    <div class="touch-controls" id="touch-controls" aria-label="Touch controls">
+      <div class="touch-cluster touch-steer">
+        <button class="touch-btn touch-steer-btn" type="button" data-action="left" aria-label="Steer left">
+          <svg class="icon"><use href="#i-back"></use></svg>
+        </button>
+        <button class="touch-btn touch-steer-btn" type="button" data-action="right" aria-label="Steer right">
+          <svg class="icon"><use href="#i-arrow"></use></svg>
+        </button>
+        <button class="touch-btn touch-brake-btn" type="button" data-action="brake" aria-label="Brake">BRAKE</button>
+      </div>
+      <div class="touch-cluster touch-actions">
+        <button class="touch-btn touch-punch-btn" type="button" data-action="punch" aria-label="Punch">
+          <svg class="icon"><use href="#i-swords"></use></svg><span>PUNCH</span>
+        </button>
+        <button class="touch-btn touch-nitro-btn" type="button" data-action="nitro" aria-label="Use chai nitro">
+          <svg class="icon"><use href="#i-cup"></use></svg><span>CHAI</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pause-overlay" id="pause-overlay" hidden>
+      <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <p class="kicker">RUKO ZARA</p>
+        <h2 id="pause-title">PAUSE HO GAYA</h2>
+        <p class="pause-sub">Saans lo, chai ka sip lo. Race wahin se shuru hogi jahan chhodi thi.</p>
+        <div class="pause-btns">
+          <button class="btn btn-primary btn-lg" id="btn-resume" type="button">
+            <svg class="icon"><use href="#i-play"></use></svg><span>RESUME KARO</span>
+          </button>
+          <button class="btn btn-outline btn-lg" id="btn-restart" type="button">PHIR SE SHURU</button>
+          <button class="chip-btn chip-btn-wide js-sound-toggle" type="button" aria-pressed="true">
+            <svg class="icon sound-on-icon"><use href="#i-sound"></use></svg>
+            <svg class="icon sound-off-icon"><use href="#i-muted"></use></svg>
+            <span class="sound-label">Sound on</span>
+          </button>
+          <button class="btn btn-outline btn-lg" id="btn-quit" type="button">
+            <svg class="icon"><use href="#i-home"></use></svg><span>MAIN MENU</span>
+          </button>
+        </div>
+        <p class="pause-hint"><kbd>Esc</kbd> / <kbd>P</kbd> se bhi resume ho jayega.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== RESULTS ============================== -->
+  <section id="screen-results" class="screen screen-results" aria-labelledby="result-title">
+    <div class="paper-scrap scrap-c" aria-hidden="true"></div>
+    <main class="results-wrap">
+      <div class="result-banner" id="result-banner" data-outcome="win">
+        <div class="result-banner-copy">
+          <p class="kicker" id="result-kicker">RACE KHATAM</p>
+          <h2 id="result-title" class="result-title" tabindex="-1">PARCEL DELIVERED!</h2>
+          <p class="result-sub" id="result-sub"></p>
+          <p class="result-meta" id="result-route-meta"></p>
+        </div>
+        <div class="result-rank" id="result-rank" aria-label="Final rank">
+          <span>RANK</span>
+          <strong>01</strong>
+          <small>OF 4</small>
+        </div>
+      </div>
+
+      <p class="record-badge" id="result-record" hidden></p>
+
+      <div class="result-grid">
+        <section class="result-card stats-card" aria-labelledby="stats-title">
+          <h3 id="stats-title">TERA KHEL</h3>
+          <div class="stats-grid" id="result-stats"></div>
+        </section>
+        <section class="result-card standings-card" aria-labelledby="standings-title">
+          <h3 id="standings-title">FINAL SCOREBOARD</h3>
+          <div class="table-wrap">
+            <table class="standings">
+              <thead id="result-standings-head"></thead>
+              <tbody id="result-standings-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary btn-xl" id="btn-again" type="button">
+          <svg class="icon"><use href="#i-play"></use></svg><span>PHIR SE RACE</span>
+        </button>
+        <button class="btn btn-ghost btn-xl" id="btn-change-setup" type="button">SETUP BADLO</button>
+        <button class="btn btn-ghost btn-xl" id="btn-results-home" type="button">
+          <svg class="icon"><use href="#i-home"></use></svg><span>HOME</span>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <noscript>
+    <p class="noscript-note">Delivery Kalesh chalane ke liye JavaScript on karna padega. Warna sirf poster dikhega.</p>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

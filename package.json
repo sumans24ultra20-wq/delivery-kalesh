@@ -1,0 +1,14 @@
+{
+  "name": "delivery-kalesh-gully-rush",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Delivery Kalesh: Gully Rush — a Hinglish scooter racing game with zero build step and zero runtime dependencies.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
